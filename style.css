@@ -1,0 +1,78 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+input[type="number"] {
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px;
+  width: 60px;
+}
+
+input[type="number"]:focus {
+  outline: 2px solid #60a5fa;
+  background-color: #f0f9ff;
+}
+
+select {
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+}
+
+table {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+th, td {
+  border: 1px solid #d1d5db;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  select {
+    width: 100%;
+  }
+
+  input[type="number"] {
+    width: 50px;
+  }
+}
+
+
+nav a {
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #fef08a;
+}
+/* Tombol back elegan */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #2563eb; /* biru lembut */
+  text-decoration: none;
+  border: 2px solid #2563eb;
+  border-radius: 9999px; /* bentuk pill */
+  padding: 6px 14px;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.back:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  transform: translateX(-3px); /* sedikit geser kiri saat hover */
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+}

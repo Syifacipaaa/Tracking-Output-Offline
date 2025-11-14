@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracking Output HPC (Per Operator)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-4 sm:p-6">
+   
+  <nav class="bg-blue-600 text-white p-4 rounded-lg flex justify-center gap-6 mb-6">
+    <a href="index.html" class="hover:underline">🏠 Home</a>
+    <a href="tracking-line.html" class="hover:underline">📊 Tracking Line</a>
+    <a href="tracking-hpc.html" class="font-semibold underline">👷 Tracking HPC</a>
+  </nav>
+
+  <div class="max-w-6xl mx-auto bg-white shadow-lg rounded-2xl p-4 sm:p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-xl sm:text-2xl font-bold">Tracking Output HPC Per Operator</h1>
+    </div>
+
+    <!-- Pilihan model sepatu, shift, dan lembur -->
+    <div class="mb-4 flex flex-col sm:flex-row sm:items-center gap-2">
+      <label class="font-semibold">Model Sepatu:</label>
+      <select id="modelSelect" class="border rounded-md p-2 flex-1 sm:w-auto">
+        <option>Nike Air</option>
+        <option>Adidas Run</option>
+        <option>Converse Pro</option>
+        <option>Vans Classic</option>
+        <option>Puma Sport</option>
+      </select>
+
+      <label class="font-semibold">Shift:</label>
+      <select id="shiftSelect" class="border rounded-md p-2">
+        <option value="1">Shift 1 (07.00 - 16.00)</option>
+        <option value="2">Shift 2 (20.00 - 05.00)</option>
+      </select>
+
+      <label class="font-semibold">Lembur (Jam):</label>
+      <select id="lemburSelect" class="border rounded-md p-2">
+        <option value="0">0</option>
+        <option value="2">2</option>
+        <option value="4">4</option>
+        <option value="6">6</option>
+      </select>
+    </div>
+
+    <!-- Tabel Output -->
+    <div class="overflow-x-auto">
+      <table class="min-w-[900px] w-full border-collapse border text-center text-sm sm:text-base">
+        <thead class="bg-gray-200" id="headerRow">
+          <tr>
+            <th rowspan="2" class="border p-2">No</th>
+            <th rowspan="2" class="border p-2">Operator</th>
+            <th rowspan="2" class="border p-2">Model Sepatu</th>
+            <th colspan="2" class="border p-2">07.00 - 08.00</th>
+            <th colspan="2" class="border p-2">08.00 - 09.00</th>
+            <th rowspan="2" class="border p-2 font-semibold">Total Output OK</th>
+            <th rowspan="2" class="border p-2 font-semibold">Total Defect</th>
+            <th rowspan="2" class="border p-2 font-semibold">RFT (%)</th>
+          </tr>
+          <tr>
+            <th class="border p-2">Output OK</th>
+            <th class="border p-2">Defect</th>
+            <th class="border p-2">Output OK</th>
+            <th class="border p-2">Defect</th>
+          </tr>
+        </thead>
+
+        <tbody id="outputTable"></tbody>
+
+        <tfoot>
+          <tr class="bg-green-50 font-bold">
+            <td colspan="7" class="border p-2 text-left">Grand Total:</td>
+            <td id="grandTotalOutput" class="border p-2 text-left">0</td>
+            <td id="grandTotalDefect" class="border p-2 text-left">0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Tombol Tambah Baris -->
+    <button id="addRowBtn" class="mt-4 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+      + Tambah Baris
+    </button>
+  </div>
+
+  <!-- Script khusus halaman HPC -->
+  <script src="tracking-hpc.js"></script>
+</body>
+</html>
